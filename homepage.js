@@ -3,6 +3,18 @@
 
 // Dark Mode Toggle Functionality
 const themeToggle = document.getElementById("theme-toggle");
+const themeStorageKey = "themePreference";
+let savedTheme = null;
+
+try {
+    savedTheme = window.localStorage.getItem(themeStorageKey);
+} catch (error) {
+    console.error("Unable to read the saved theme preference.", error);
+}
+
+const darkModeEnabled = savedTheme === "dark";
+document.body.classList.toggle("dark-mode", darkModeEnabled);
+themeToggle.textContent = darkModeEnabled ? "Light mode" : "Dark mode";
 
 themeToggle.addEventListener("click", function () {
     const darkModeEnabled = document.body.classList.toggle("dark-mode");
@@ -10,20 +22,22 @@ themeToggle.addEventListener("click", function () {
     themeToggle.textContent = darkModeEnabled
         ? "Light mode"
         : "Dark mode";
+
+    try {
+        window.localStorage.setItem(themeStorageKey, darkModeEnabled ? "dark" : "light");
+    } catch (error) {
+        console.error("Unable to save the theme preference.", error);
+    }
 });
 
-// Use a fallback when the browser does not support prompt().
-let viewerName = "there";
-try {
-    const enteredName = window.prompt("What is your name?");
-    if (enteredName && enteredName.trim()) {
-        viewerName = enteredName.trim();
-    }
-} catch (error) {
-    console.warn("The name prompt is unavailable; using the default greeting.", error);
-}
+const workInProgressModal = document.getElementById("work-in-progress");
+const closeNoticeButton = document.getElementById("close-notice");
 
-document.getElementById("name").innerText = "Hello, " + viewerName + "!";
+closeNoticeButton.addEventListener("click", function () {
+    workInProgressModal.close();
+});
+
+workInProgressModal.showModal();
 
 // Function to display skills and technologies //
 function displaySkills() {
