@@ -3,8 +3,8 @@
     <head>
         <!--
         Author: Keymy Aponte
-        Date: 11/15/2026
-        Purpose: 1.10 Project
+        Date: 12/5/2026
+        Purpose: SDC335 Project
         -->
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -109,14 +109,15 @@
 
             <form id="contact-form">
 
-                <input type="text" id="emailAddress" placeholder="Email Address">
+                <input type="text" id="emailAddress" placeholder="Email Address" required>
 
-                <input type="text" id="subjectLine" placeholder="Subject">
+                <input type="text" id="subjectLine" placeholder="Subject" required>
 
                 <label for="field" class="emailFieldText">Text</label>
-                <input type="text" id="field" class="emailField">
+                <input type="text" id="field" class="emailField" required>
 
                 <input type="submit" id="submit">
+                <p id="form-status" role="status" aria-live="polite" hidden></p>
             </form>
         </section>
 
