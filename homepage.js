@@ -74,9 +74,65 @@ function updateProjectSections() {
 
 updateProjectSections();
 
+// Add an introduction to the personal RPG Maker project
+function addPersonalProjectDescription() {
+    const personalProjects = document.getElementById("personal-projects");
+    const heading = personalProjects.querySelector("h2");
+    const description = document.createElement("p");
+
+    description.textContent = "Sweet Indulgence is a Strategy RPG game where you play as a Viscount who needs to relax, but he is a workaholic! You will need to manage your time and resources wisely to ensure that you can complete your work while also taking care of your health and well-being. The game features a time management system where you must balance your work and leisure activities, a simple relationship system with a variety of characters with their own personalities and storylines. The game is heavily inspired by the anime and manga series: Black Butler by Yana Toboso, featuring art and character designs by me.";
+    heading.insertAdjacentElement("afterend", description);
+}
+
+addPersonalProjectDescription();
+
+// Add a decorative star to each page heading
+function addHeadingStars() {
+    const headings = document.querySelectorAll("h1, h2, h3, h4, h5, h6");
+
+    headings.forEach(function (heading) {
+        const star = document.createElement("span");
+        star.className = "heading-star";
+        star.setAttribute("aria-hidden", "true");
+        star.textContent = "✦";
+        heading.appendChild(star);
+    });
+}
+
+addHeadingStars();
+
+// Add a compact border around each second-level heading
+function addHeadingBorders() {
+    const headings = document.querySelectorAll("h2");
+
+    headings.forEach(function (heading) {
+        heading.style.display = "inline-block";
+        heading.style.padding = "0.15em 0.45em";
+        heading.style.border = "1px solid var(--border-color)";
+        heading.style.borderRadius = "0.35em";
+    });
+}
+
+addHeadingBorders();
+
 // Function to submit contact form data
 const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
+const submitButton = document.getElementById("submit");
+
 contactForm.addEventListener("submit", function (event) {
-    event.preventDefault(); // Prevent the default form submission
-    window.alert("Thank you for sending me a message!");
+    event.preventDefault();
+
+    if (submitButton.disabled) {
+        return;
+    }
+
+    submitButton.disabled = true;
+    formStatus.textContent = "Sending your message...";
+    formStatus.hidden = false;
+
+    window.setTimeout(function () {
+        formStatus.textContent = "Thank you for sending me a message!";
+        submitButton.disabled = false;
+    }, 1500);
 });
