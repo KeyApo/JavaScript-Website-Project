@@ -10,6 +10,11 @@
         <meta name="viewport" content="width=device-width,initial-scale=1.0">
         <title>Keymy's Page</title>
 
+                -->
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Keymy's Page</title>
+
         <!-- CSS and Style -->
         <link rel="stylesheet" href="homepage.css" />
         <!-- Custom JavaScript by Me -->
@@ -20,10 +25,13 @@
     </head>
 
     <body>
-        
+        <dialog id="work-in-progress" aria-labelledby="work-in-progress-title" aria-describedby="work-in-progress-message">
+            <button type="button" id="close-notice">Close</button>
+            <h2 id="work-in-progress-title">Work in Progress</h2>
+            <p id="work-in-progress-message">This website is currently a work in progress. Some content and features may change as I continue building it. Thank you for visiting!</p>
+        </dialog>
+
         <button type="button" id="theme-toggle">Dark mode</button>
-        
-        <div id="name"></div>
 
         <section>
             <h2>
@@ -116,7 +124,7 @@
                 <label for="field" class="emailFieldText">Text</label>
                 <input type="text" id="field" class="emailField" required>
 
-                <input type="submit" id="submit">
+                <input type="submit" id="submit" title="Click the button to send your message.">
                 <p id="form-status" role="status" aria-live="polite" hidden></p>
             </form>
         </section>
