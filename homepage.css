@@ -40,6 +40,13 @@ a {
     text-align: center;
 }
 
+.heading-star {
+    margin-left: 0.45em;
+    color: var(--accent-color);
+    font-size: 0.75em;
+    vertical-align: 0.12em;
+}
+
 /* Dark Mode CSS */
 body.dark-mode {
     color-scheme: dark;
@@ -137,6 +144,10 @@ form {
     background-color: var(--form-bg);
     padding: 1.25rem;
     margin: 1rem auto 0;
+}
+
+#form-status {
+    margin: 0.75rem 0 0;
 }
 
 label {
