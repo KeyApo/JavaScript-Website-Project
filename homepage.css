@@ -32,14 +32,6 @@ a {
     text-underline-offset: 0.15em;
 }
 
-/*Header CSS*/
-#name {
-    font-size: 2rem;
-    font-weight: bold;
-    margin: 0.75rem 0 1.5rem;
-    text-align: center;
-}
-
 .heading-star {
     margin-left: 0.45em;
     color: var(--accent-color);
@@ -71,6 +63,35 @@ body.dark-mode {
     background: var(--surface);
     color: var(--text-color);
     cursor: pointer;
+}
+
+#work-in-progress {
+    width: min(32rem, calc(100% - 2rem));
+    max-width: 32rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text-color);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+#work-in-progress::backdrop {
+    background: rgba(35, 29, 39, 0.4);
+    backdrop-filter: blur(2px);
+}
+
+#close-notice {
+    display: block;
+    margin: 0 0 0.75rem auto;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--surface-alt);
+    color: var(--text-color);
+    cursor: pointer;
+    font: inherit;
 }
 
 /* Centering content */
