@@ -71,6 +71,79 @@ function displaySkills() {
 
 displaySkills();
 
+const projectStorageKey = "professionalProjects";
+const defaultProfessionalProjects = [
+    {
+        title: "NeonReflections Store Page",
+        summary: "A colorful storefront website for the NeonReflections brand.",
+        repository: "https://github.com/KeyApo/Website-Design-Project",
+        image: "images/NeonReflections_Store.png",
+        imageAlt: "Screenshot of the NeonReflections Store website"
+    },
+    {
+        title: "Potion Recipes Website",
+        summary: "A website featuring a collection of potion recipes.",
+        repository: "https://github.com/KeyApo/Web-Design-2.5-Performance-Assessment-Potion-Recipes"
+    }
+];
+
+const storedProfessionalProjects = window.sessionStorage.getItem(projectStorageKey);
+let professionalProjects;
+
+if (storedProfessionalProjects === null) {
+    professionalProjects = defaultProfessionalProjects;
+    window.sessionStorage.setItem(
+        projectStorageKey,
+        JSON.stringify(professionalProjects)
+    );
+} else {
+    professionalProjects = JSON.parse(storedProfessionalProjects);
+
+    if (!Array.isArray(professionalProjects)) {
+        throw new TypeError("Stored professional projects must be an array.");
+    }
+}
+
+// Display professional projects from their project objects.
+function displayProfessionalProjects() {
+    const projectsSection = document.querySelector("#professional-projects");
+
+    professionalProjects.forEach(function (project) {
+        const projectItem = document.createElement("article");
+        const title = document.createElement("p");
+        const repositoryLink = document.createElement("a");
+        const summary = document.createElement("p");
+
+        projectItem.className = "project-item";
+        title.className = "description";
+        repositoryLink.href = project.repository;
+        repositoryLink.target = "_blank";
+        repositoryLink.rel = "noopener noreferrer";
+        repositoryLink.textContent = project.title;
+        title.appendChild(repositoryLink);
+        summary.textContent = project.summary;
+        projectItem.append(title, summary);
+
+        if (project.image) {
+            const imageLink = document.createElement("a");
+            const image = document.createElement("img");
+
+            imageLink.href = project.repository;
+            imageLink.target = "_blank";
+            imageLink.rel = "noopener noreferrer";
+            image.src = project.image;
+            image.alt = project.imageAlt;
+            image.className = "center-image";
+            imageLink.appendChild(image);
+            projectItem.appendChild(imageLink);
+        }
+
+        projectsSection.appendChild(projectItem);
+    });
+}
+
+displayProfessionalProjects();
+
 // Function to update project sections based on the number of professional projects
 function updateProjectSections() {
     const professionalProjects = document.querySelectorAll("#professional-projects .description");
